@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Captain Aramis — Incoming Transmission</title>
+<style>
+:root{
+  --gold:#e5b84f;
+  --red:#9f2e24;
+  --blue:#123d5a;
+  --cream:#f3ddb0;
+  --ink:#3c2818;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif}
+body{
+  min-height:100vh;
+  overflow:hidden;
+  color:#fff;
+  background:
+    linear-gradient(rgba(0,18,34,.45),rgba(0,18,34,.62)),
+    url("pirate-background.png") center/cover fixed;
+}
+.screen{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  position:relative;
+}
+.overlay{
+  position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 20% 15%,rgba(255,255,255,.12),transparent 25%),
+    radial-gradient(circle at 80% 20%,rgba(255,255,255,.09),transparent 22%);
+  pointer-events:none;
+  animation:drift 9s ease-in-out infinite alternate;
+}
+@keyframes drift{from{transform:translateX(-1.5%)}to{transform:translateX(1.5%)}}
+.panel{
+  width:min(92vw,640px);
+  text-align:center;
+  border:4px solid #7a4a22;
+  border-radius:20px;
+  padding:30px 24px;
+  background:rgba(20,31,39,.88);
+  box-shadow:0 24px 70px rgba(0,0,0,.45);
+  position:relative;
+  z-index:2;
+  backdrop-filter:blur(6px);
+}
+.hidden{display:none!important}
+.call-icon{
+  font-size:78px;
+  animation:ring .8s ease-in-out infinite alternate;
+  display:inline-block;
+}
+@keyframes ring{
+  from{transform:rotate(-8deg) scale(1)}
+  to{transform:rotate(8deg) scale(1.08)}
+}
+h1{margin:8px 0 12px;font-size:clamp(32px,7vw,54px);color:var(--gold);text-shadow:3px 3px 0 #5b2d17}
+.subtitle{letter-spacing:3px;text-transform:uppercase;font-weight:700;color:#f7e7b6;font-size:13px}
+button{
+  border:0;
+  border-radius:12px;
+  padding:15px 24px;
+  min-width:180px;
+  font-size:17px;
+  font-weight:800;
+  font-family:inherit;
+  cursor:pointer;
+  color:white;
+  margin:8px;
+  box-shadow:0 8px 0 rgba(39,25,16,.35),0 12px 22px rgba(0,0,0,.22);
+  transition:.2s ease;
+}
+button:hover{transform:translateY(-2px)}
+.answer{background:linear-gradient(#2e789d,#123f5d);border:3px solid var(--gold)}
+.yes{background:linear-gradient(#2e789d,#123f5d);border:3px solid var(--gold)}
+.no{background:linear-gradient(#b64a3d,#7d241b);border:3px solid var(--gold)}
+.parchment{
+  width:min(92vw,690px);
+  color:var(--ink);
+  text-align:center;
+  background:
+    linear-gradient(rgba(248,226,176,.97),rgba(239,204,132,.97)),
+    repeating-linear-gradient(0deg,transparent 0 22px,rgba(86,54,24,.06) 22px 23px);
+  border:5px solid #7a4a22;
+  border-radius:18px;
+  padding:34px 26px;
+  box-shadow:0 24px 70px rgba(0,0,0,.45);
+  position:relative;
+  z-index:2;
+  animation:unroll .9s ease both;
+}
+@keyframes unroll{
+  from{transform:scaleY(.1) rotate(-1deg);opacity:0}
+  to{transform:scaleY(1) rotate(0);opacity:1}
+}
+.parchment h2{
+  color:var(--red);
+  font-size:clamp(34px,7vw,58px);
+  margin:4px 0 10px;
+  text-shadow:2px 2px 0 rgba(229,184,79,.7);
+}
+.mission{
+  margin:18px auto;
+  max-width:500px;
+  padding:16px;
+  border:2px dashed #8a5c2c;
+  border-radius:12px;
+  background:rgba(255,248,218,.55);
+  font-size:18px;
+  line-height:1.5;
+}
+.mission strong{display:block;color:var(--red);font-size:21px;margin-bottom:7px}
+.note{font-size:17px;line-height:1.55;max-width:520px;margin:0 auto}
+.small{font-size:13px;color:#674523;font-style:italic;margin-top:16px}
+.result{
+  display:none;
+  margin-top:22px;
+  padding:18px;
+  border:3px solid var(--gold);
+  border-radius:14px;
+  background:rgba(255,249,220,.9);
+  color:var(--red);
+  font-size:21px;
+  font-weight:800;
+}
+.countdown{
+  margin-top:14px;
+  color:var(--blue);
+  font-size:18px;
+}
+.falling{
+  position:fixed;
+  top:-40px;
+  z-index:20;
+  pointer-events:none;
+  transition:transform 3.2s linear,opacity 3.2s linear;
+}
+.quest-banner{
+  position:fixed;
+  inset:0;
+  display:none;
+  place-items:center;
+  background:rgba(0,0,0,.42);
+  z-index:15;
+}
+.quest-banner .inner{
+  font-size:clamp(38px,8vw,80px);
+  font-weight:900;
+  color:var(--gold);
+  text-align:center;
+  text-shadow:4px 4px 0 #6c251c,0 0 24px rgba(255,214,98,.45);
+  animation:pop .8s ease both;
+}
+@keyframes pop{
+  0%{transform:scale(.3) rotate(-5deg);opacity:0}
+  70%{transform:scale(1.08) rotate(2deg);opacity:1}
+  100%{transform:scale(1) rotate(0)}
+}
+@media(max-width:560px){
+  .panel,.parchment{padding:24px 16px}
+  button{min-width:145px}
+  .mission,.note{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="overlay"></div>
+
+<section class="screen" id="callScreen">
+  <div class="panel">
+    <div class="subtitle">Straw Hat Transmission</div>
+    <div class="call-icon">🐌📞</div>
+    <h1>Ring... Ring... Ring...</h1>
+    <p style="font-size:18px;line-height:1.5">Incoming private call for Captain Aramis.</p>
+    <button class="answer" onclick="answerCall()">Answer the Call</button>
+  </div>
+</section>
+
+<section class="screen hidden" id="questScreen">
+  <div class="parchment">
+    <div style="font-size:52px">☠️🏴‍☠️</div>
+    <div class="subtitle" style="color:#6b4525">Private mission from Nevaeha</div>
+    <h2>Captain Aramis</h2>
+
+    <p class="note">
+      Your favorite crewmate has chosen you for a very important adventure.
+    </p>
+
+    <div class="mission">
+      <strong>Mission: Gym Date Tomorrow</strong>
+      Build gains, laugh together, spend quality time, and collect one very important post-workout hug. 💪🏽💗
+    </div>
+
+    <p class="note">
+      Will you set sail with me tomorrow and help me conquer the Grand Line of gains?
+    </p>
+
+    <div style="margin-top:18px;min-height:72px">
+      <button class="yes" onclick="acceptQuest()">YES — Set Sail ⚓</button>
+      <button class="no" id="noBtn" onclick="escapeNo()">Abandon Ship</button>
+    </div>
+
+    <div class="result" id="result">
+      QUEST ACCEPTED! 🏴‍☠️✨<br>
+      Text Nevaeha what time tomorrow, Captain Aramis.<br>
+      Reward unlocked: one post-workout hug. 🫶🏽
+      <div class="countdown" id="countdown"></div>
+    </div>
+
+    <div class="small">Choose wisely. This decision affects our next adventure. 😌</div>
+  </div>
+</section>
+
+<div class="quest-banner" id="banner">
+  <div class="inner">QUEST ACCEPTED!<br>⚓🏴‍☠️💗</div>
+</div>
+
+<script>
+let noClicks=0;
+
+function answerCall(){
+  document.getElementById("callScreen").classList.add("hidden");
+  document.getElementById("questScreen").classList.remove("hidden");
+}
+
+function escapeNo(){
+  const btn=document.getElementById("noBtn");
+  const lines=[
+    "Are you sure, Captain? 🥺",
+    "The crew needs you!",
+    "Think of the gains 💪🏽",
+    "One little gym date?",
+    "You cannot escape destiny 😌"
+  ];
+  btn.textContent=lines[Math.min(noClicks,lines.length-1)];
+  noClicks++;
+  if(noClicks>1){
+    btn.style.position="fixed";
+    btn.style.left=(8+Math.random()*72)+"vw";
+    btn.style.top=(14+Math.random()*68)+"vh";
+    btn.style.zIndex="30";
+  }
+}
+
+function acceptQuest(){
+  document.getElementById("result").style.display="block";
+  document.getElementById("noBtn").style.display="none";
+  const banner=document.getElementById("banner");
+  banner.style.display="grid";
+  setTimeout(()=>banner.style.display="none",1400);
+  celebrate();
+  startCountdown();
+}
+
+function celebrate(){
+  const icons=["💰","✨","💗","⚓","🏴‍☠️","💪🏽","🫶🏽"];
+  for(let i=0;i<45;i++){
+    const el=document.createElement("div");
+    el.className="falling";
+    el.textContent=icons[Math.floor(Math.random()*icons.length)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(18+Math.random()*24)+"px";
+    document.body.appendChild(el);
+    setTimeout(()=>{
+      el.style.transform=`translateY(115vh) rotate(${Math.random()*960}deg)`;
+      el.style.opacity="0";
+    },30);
+    setTimeout(()=>el.remove(),3300);
+  }
+}
+
+function startCountdown(){
+  const target=new Date();
+  target.setDate(target.getDate()+1);
+  target.setHours(18,0,0,0);
+
+  const box=document.getElementById("countdown");
+
+  function tick(){
+    let diff=target-new Date();
+    if(diff<0) diff=0;
+    const h=Math.floor(diff/3600000);
+    const m=Math.floor((diff%3600000)/60000);
+    const s=Math.floor((diff%60000)/1000);
+    box.textContent=`Next adventure begins in ${h}h ${m}m ${s}s`;
+  }
+  tick();
+  setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
